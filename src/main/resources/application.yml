@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: loyalty-service
+  profiles:
+    active: local
+
+
