@@ -9,6 +9,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
     @Bean
+    //TODO Delete temporary filter security
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         http
@@ -17,7 +18,7 @@ public class SecurityConfig {
 
                 // Reglas de autorización
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/test/**").permitAll()
+                        .requestMatchers("/api/test/**", "/wallet/***").permitAll()
                         .anyRequest().authenticated()
                 )
 
