@@ -12,18 +12,10 @@ public class SecurityConfig {
     //TODO Delete temporary filter security
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
-        http
-                // Desactivamos CSRF para APIs (importante para POST luego)
-                .csrf(csrf -> csrf.disable())
-
-                // Reglas de autorización
-                .authorizeHttpRequests(auth -> auth
+        http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/test/**", "/wallet/***").permitAll()
                         .anyRequest().authenticated()
-                )
-
-                // Autenticación básica (temporal)
-                .httpBasic(Customizer.withDefaults());
+                ).httpBasic(Customizer.withDefaults());
 
         return http.build();
     }

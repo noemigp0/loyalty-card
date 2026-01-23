@@ -1,7 +1,5 @@
 package com.momentum.loyalty_card.service.wallet;
 
-import com.google.api.client.util.Value;
-import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.momentum.loyalty_card.config.wallet.GoogleWalletProperties;
 import com.nimbusds.jose.JWSAlgorithm;
@@ -10,7 +8,6 @@ import com.nimbusds.jose.JWSSigner;
 import com.nimbusds.jose.crypto.RSASSASigner;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
-import jakarta.annotation.PostConstruct;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 

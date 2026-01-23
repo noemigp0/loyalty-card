@@ -1,7 +1,6 @@
 package com.momentum.loyalty_card.service.wallet;
 
-import jakarta.annotation.PostConstruct;
-import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 
 @Service
