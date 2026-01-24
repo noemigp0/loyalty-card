@@ -20,4 +20,9 @@ public class WalletController {
         return ResponseEntity.ok(walletService.generateSaveLink());
 
     }
+
+    @GetMapping("demoObj")
+    public ResponseEntity<String> createLoyaltyCard(){
+        return ResponseEntity.ok(walletService.createLoyaltyObject());
+    }
 }

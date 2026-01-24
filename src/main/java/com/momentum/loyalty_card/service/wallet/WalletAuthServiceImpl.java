@@ -1,5 +1,6 @@
 package com.momentum.loyalty_card.service.wallet;
 
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.momentum.loyalty_card.config.wallet.GoogleWalletProperties;
 import com.nimbusds.jose.JWSAlgorithm;
@@ -12,6 +13,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 import java.security.interfaces.RSAPrivateKey;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -25,11 +27,10 @@ public class WalletAuthServiceImpl implements WalletAuthService {
     }
 
     @Override
-
     public String generateSignedJWT() {
         try {
-            String credentialsPath = properties.getCredentialsPath();
 
+            String credentialsPath = properties.getCredentialsPath();
             System.out.println("credentialsPath = " + credentialsPath);
 
             ServiceAccountCredentials credentials =
@@ -44,13 +45,19 @@ public class WalletAuthServiceImpl implements WalletAuthService {
 
             JWSSigner signer = new RSASSASigner(privateKey);
 
+            Date now = new Date();
+            Date exp = new Date(now.getTime() + 10 * 60 * 1000);
+
             JWTClaimsSet claims = new JWTClaimsSet.Builder()
                     .issuer(clientEmail)
                     .audience("google")
-                    .claim("iss", clientEmail)
+                    .issueTime(now)
+                    .expirationTime(exp)
                     .claim("typ", "savetowallet")
                     .claim("payload", Map.of(
-                            "loyaltyObjects", List.of()
+                            "loyaltyObjects", List.of( Map.of(
+                                            "id", "3388000000023073563.demo_user_003",
+                                            "classId", "3388000000023073563.demo_loyalty_class"))
                     ))
                     .build();
 
@@ -67,6 +74,28 @@ public class WalletAuthServiceImpl implements WalletAuthService {
             throw new RuntimeException("Error generating signed JWT", e);
         }
     }
+
+    @Override
+    public String getAccessToken() {
+        try {
+            GoogleCredentials credentials =
+                    ServiceAccountCredentials.fromStream(
+                            new ClassPathResource(
+                                    properties.getCredentialsPath().replace("classpath:", "")
+                            ).getInputStream()
+                    ).createScoped(
+                            List.of("https://www.googleapis.com/auth/wallet_object.issuer")
+                    );
+
+            credentials.refreshIfExpired();
+
+            return credentials.getAccessToken().getTokenValue();
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error getting access token", e);
+        }
+    }
+
 
 
 }
